@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VinhKhanh.Mobile.MainPage"
+             BackgroundColor="#F8F9FA">
+
+    <Grid RowDefinitions="220, Auto, *">
+
+        <Grid Grid.Row="0">
+            <Image Source="https://vcdn1-dulich.vnecdn.net/2022/06/03/Pho-am-thuc-Vinh-Khanh-4-1654247545.jpg" 
+                   Aspect="AspectFill" />
+            <BoxView Color="#80000000" />
+
+            <VerticalStackLayout VerticalOptions="End" Padding="20" Spacing="0">
+                <Label Text="KHÁM PHÁ" TextColor="White" FontSize="14" CharacterSpacing="2" />
+                <Label Text="PHỐ VĨNH KHÁNH" TextColor="White" FontSize="32" FontAttributes="Bold" />
+                <Label Text="Thiên đường ốc Quận 4" TextColor="#FFCC00" FontSize="16" FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <Frame Grid.Row="1" Margin="20,-30,20,0" Padding="15" 
+               CornerRadius="20" HasShadow="True" BorderColor="Transparent" BackgroundColor="White">
+            <Grid ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                    <Label x:Name="StatusLabel" Text="Sẵn sàng hành trình" 
+                           TextColor="#666" FontSize="13" FontAttributes="Bold"/>
+                    <Label Text="Nhấn nút để bật định vị" TextColor="#999" FontSize="11" />
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1" x:Name="StartBtn" Text="BẮT ĐẦU" 
+                        BackgroundColor="#FF6B00" TextColor="White" 
+                        CornerRadius="25" HeightRequest="45" Padding="25,0"
+                        FontAttributes="Bold" Clicked="OnStartTrackingClicked" />
+            </Grid>
+        </Frame>
+
+        <CollectionView Grid.Row="2" x:Name="POIListView" Margin="0,15,0,0"
+                        SelectionMode="Single" SelectionChanged="OnPOISelected">
+            <CollectionView.Header>
+                <Label Text="Địa điểm gợi ý" FontSize="18" FontAttributes="Bold" 
+                       Margin="20,10,0,10" TextColor="#333" />
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <ContentView Padding="20,8">
+                        <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,4" Opacity="0.05" Radius="10" />
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="110, *, 40">
+                                <Image Grid.Column="0" 
+                                       Source="{Binding ImageUrl}" 
+                                       Aspect="AspectFill" 
+                                       HeightRequest="100" 
+                                       WidthRequest="110" />
+                                <Label Text="{Binding ImageUrl}" FontSize="8" TextColor="Red" MaxLines="2" />
+                                <VerticalStackLayout Grid.Column="1" Padding="12" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" TextColor="#333" MaxLines="1" />
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="★ 4.5" TextColor="#FFB300" FontSize="12" FontAttributes="Bold"/>
+                                        <Label Text="• Ăn uống" TextColor="#999" FontSize="12" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding Radius, StringFormat='Trong vùng: {0}m'}" 
+                                           TextColor="#FF6B00" FontSize="11" Margin="0,2,0,0"/>
+                                </VerticalStackLayout>
+
+                                <Image Grid.Column="2" Source="dotnet_bot.png" 
+                                       WidthRequest="20" Opacity="0.3" 
+                                       VerticalOptions="Center" HorizontalOptions="Start"/>
+                            </Grid>
+                        </Border>
+                    </ContentView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

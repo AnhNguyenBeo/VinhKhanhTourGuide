@@ -1,0 +1,60 @@
+﻿@page "{id:int?}"
+@model VinhKhanh.API.Pages.EditModel
+@{
+    ViewData["Title"] = Model.POI.Id == 0 ? "Thêm mới" : "Chỉnh sửa";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">@ViewData["Title"] địa điểm</h2>
+
+    <form method="post" class="card p-4 shadow border-0">
+        <input type="hidden" asp-for="POI.Id" />
+
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <label class="fw-bold">Tên gian hàng:</label>
+                <input asp-for="POI.Name" class="form-control form-control-lg" required />
+            </div>
+            <div class="col-md-4">
+                <label class="fw-bold">Độ ưu tiên (1-10):</label>
+                <input asp-for="POI.Priority" type="number" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="fw-bold text-danger">Link hình ảnh (Dán link Imgur vào đây):</label>
+            <input asp-for="POI.ImageUrl" class="form-control" placeholder="https://i.imgur.com/..." />
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Vĩ độ (Lat):</label>
+                <input asp-for="POI.Latitude" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label>Kinh độ (Long):</label>
+                <input asp-for="POI.Longitude" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label>Bán kính (mét):</label>
+                <input asp-for="POI.Radius" class="form-control" />
+            </div>
+        </div>
+
+        <hr />
+        <h5 class="text-secondary">Nội dung thuyết minh (Dùng cho AI phát loa)</h5>
+        <div class="mb-3">
+            <label>Tiếng Việt (vi):</label>
+            <textarea asp-for="DescVi" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Tiếng Anh (en):</label>
+            <textarea asp-for="DescEn" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success px-5">LƯU DỮ LIỆU</button>
+            <a href="/" class="btn btn-outline-secondary ms-2">Hủy bỏ</a>
+        </div>
+    </form>
+</div>
