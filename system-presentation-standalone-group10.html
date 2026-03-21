@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Du Lịch Ẩm Thực Vĩnh Khánh — Presentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@9.4.3/dist/mermaid.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e65100;
+            --primary-light: #ff833a;
+            --primary-dark: #ac1900;
+            --accent: #00838f;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #212121;
+            --text-secondary: #616161;
+            --border: #e0e0e0;
+            --code-bg: #263238;
+            --code-text: #eeffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 280px;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            overflow-y: auto;
+            padding: 2rem 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .nav-header {
+            padding: 0 1.5rem 1rem;
+            border-bottom: 2px solid var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .nav-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+        }
+
+        .nav-header p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        nav ul li a:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        nav ul li a.active {
+            background: rgba(230, 81, 0, 0.1);
+            color: var(--primary-dark);
+            border-left-color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 280px;
+            padding: 3rem 4rem;
+            width: calc(100% - 280px);
+            max-width: 1200px;
+        }
+
+        section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Code & Mermaid Blocks */
+        .mermaid-wrapper {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px dashed var(--accent);
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul.feature-list {
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul.feature-list li {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        ul.feature-list li strong {
+            color: var(--primary-dark);
+        }
+
+        .mermaid {
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-header">
+            <h2>Hệ Thống Phố Ẩm Thực</h2>
+            <p>Vĩnh Khánh - Quận 4</p>
+        </div>
+        <ul>
+            <li><a href="#tong-quan" class="active"><i class="fas fa-home"></i> 1. Tổng quan Dự án</a></li>
+            <li><a href="#kien-truc"><i class="fas fa-sitemap"></i> 2. Kiến trúc Hệ thống</a></li>
+            <li><a href="#co-so-du-lieu"><i class="fas fa-database"></i> 3. Thiết kế CSDL (ERD)</a></li>
+            <li><a href="#luong-admin"><i class="fas fa-desktop"></i> 4. Luồng Web Admin</a></li>
+            <li><a href="#luong-mobile"><i class="fas fa-mobile-alt"></i> 5. Luồng Mobile & GPS TTS</a></li>
+            <li><a href="#luong-ai"><i class="fas fa-language"></i> 6. Luồng Dịch Thuật Tự Động</a></li>
+            <li><a href="#diem-nhan"><i class="fas fa-star"></i> 7. Điểm nhấn Kỹ thuật</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="tong-quan">
+            <h1>Phân Tích Kiến Trúc & Luồng Hoạt Động</h1>
+            <p>Hệ thống hỗ trợ du lịch thông minh cho khu vực <b>Phố Ẩm Thực Vĩnh Khánh (Quận 4)</b>. Tích hợp định vị
+                GPS, tự động phát âm thanh giới thiệu (Text-To-Speech) và dịch thuật nội dung thông minh.</p>
+
+            <div class="card">
+                <h3>Các Thành Phần Chính Trong Mã Nguồn:</h3>
+                <ul class="feature-list">
+                    <li><strong>VinhKhanh.Shared:</strong> Chứa các Models dùng chung (<code>PointOfInterest</code>,
+                        <code>POIDetail</code>) giúp đồng bộ cấu trúc giữa Server và Mobile.</li>
+                    <li><strong>VinhKhanh.API (Backend):</strong> Xây dựng bằng ASP.NET Core MVC/Razor Pages. Cung cấp
+                        trang quản trị (Admin) và RESTful API. Quản lý dữ liệu qua Entity Framework Core (SQL Server).
+                    </li>
+                    <li><strong>VinhKhanh.Mobile (App):</strong> Ứng dụng cross-platform bằng .NET MAUI. Gọi API, xin
+                        quyền vị trí, đo khoảng cách địa lý và đọc văn bản (TTS).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="kien-truc">
+            <h2>2. Kiến trúc Tổng thể Hệ thống</h2>
+            <p>Mô hình tương tác giữa 3 lớp: Mobile Client, API Backend và Database.</p>
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+                    graph TD
+                    subgraph MobileApp [Mobile App .NET MAUI]
+                    UI[Giao diện MainPage.xaml]
+                    GPS[Location/GPS Service]
+                    TTS[Text-To-Speech Engine]
+                    API_CLIENT[ApiService.cs]
+                    end
+
+                    subgraph BackendSystem [Backend System ASP.NET Core]
+                    API_CTRL[POIController - REST API]
+                    ADMIN_WEB[Razor Pages - Web Admin]
+                    EF[Entity Framework Core]
+                    end
+
+                    DB[(SQL Server Database)]
+
+                    UI -->|Bật Tracking| GPS
+                    GPS -->|Tọa độ liên tục| UI
+                    UI -->|Kiểm tra vùng bán kính| API_CLIENT
+                    API_CLIENT -->|GET /api/POI id?lang| API_CTRL
+                    ADMIN_WEB -->|Thêm/Sửa/Xóa Quán| EF
+                    API_CTRL -->|Truy vấn & Dịch thuật| EF
+                    EF <-->|Read/Write| DB
+                        API_CTRL -->|Trả về JSON POIDetail| API_CLIENT
+                        API_CLIENT -->|Nội dung văn bản| TTS
+                        TTS -->|Phát âm thanh ra loa| UI
+                </div>
+            </div>
+        </section>
+
+        <section id="co-so-du-lieu">
+            <h2>3. Thiết Kế Cơ Sở Dữ Liệu (ERD)</h2>
+            <p>Sử dụng mô hình Quan hệ 1-N (One-to-Many) để hỗ trợ đa ngôn ngữ linh hoạt thay vì tạo nhiều cột ngôn ngữ
+                cố định.</p>
+
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+                    erDiagram
+                    PointOfInterest ||--o{ POIDetail : contains
+
+                    PointOfInterest {
+                    int Id PK
+                    string Name
+                    decimal Latitude
+                    decimal Longitude
+                    double Radius
+                    int Priority
+                    string ImageUrl
+                    }
+
+                    POIDetail {
+                    int Id PK
+                    int PointOfInterestId FK
+                    string LanguageCode
+                    string Title
+                    string Description
+                    string AudioUrl
+                    }
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Giải pháp chống lỗi vòng lặp JSON:</strong>
+                Trong <code>POIDetail.cs</code>, thuộc tính <code>[JsonIgnore] virtual PointOfInterest</code> được sử
+                dụng, kết hợp với cấu hình <code>ReferenceHandler.IgnoreCycles</code> trong <code>Program.cs</code> để
+                tránh lỗi đệ quy vô tận khi API trả về dữ liệu.
+            </div>
+        </section>
+
+        <section id="luong-admin">
+            <h2>4. Luồng Quản Trị Hệ Thống (Web Admin Flow)</h2>
+            <p>Quá trình Ban Quản Lý (Admin) thêm mới một địa điểm ẩm thực thông qua Razor Pages
+                (<code>Index.cshtml</code> và <code>Edit.cshtml</code>).</p>
+
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+                    sequenceDiagram
+                    autonumber
+                    actor Admin
+                    participant Browser
+                    participant IndexPage as Index.cshtml.cs
+                    participant EditPage as Edit.cshtml.cs
+                    participant DB as AppDbContext
+
+                    Admin->>Browser: Truy cập /Pages/Index
+                    Browser->>IndexPage: OnGetAsync()
+                    IndexPage->>DB: Lấy toàn bộ PointsOfInterest
+                    DB-->>IndexPage: List
+                    IndexPage-->>Browser: Hiển thị bảng danh sách quán
+
+                    Admin->>Browser: Click Sửa hoặc Thêm mới
+                    Browser->>EditPage: OnGetAsync(id)
+                    EditPage->>DB: Lấy chi tiết quán & Include(Details)
+                    DB-->>EditPage: Trả về Dữ liệu
+                    EditPage-->>Browser: Hiển thị Form nhập liệu
+
+                    Admin->>Browser: Nhập Tọa độ, Bán kính, Thuyết minh -> Lưu
+                    Browser->>EditPage: OnPostAsync()
+                    EditPage->>DB: Attach/Add PointOfInterest
+                    EditPage->>DB: Cập nhật POIDetail
+                    DB-->>EditPage: SaveChangesAsync() thành công
+                    EditPage-->>Browser: Redirect về trang Index
+                </div>
+            </div>
+        </section>
+
+        <section id="luong-mobile">
+            <h2>5. Luồng Định vị Mobile & Phát Âm Thanh (Core Logic)</h2>
+            <p>Đây là trái tim của hệ thống. Logic nằm chủ yếu tại <code>MainPage.xaml.cs</code>. Thiết bị liên tục giám
+                sát GPS, tính khoảng cách, và khi khách bước vào "Bán kính" (Radius) của quán ăn, âm thanh sẽ tự động
+                vang lên.</p>
+
+            <div class="card">
+                <pre><code>// Đoạn mã đo khoảng cách trong MAUI
+Location currentLocation = new Location(lat, lon);
+Location poiLocation = new Location((double)poi.Latitude, (double)poi.Longitude);
+
+// Hàm có sẵn của MAUI tính khoảng cách giữa 2 tọa độ (tính bằng Kilometers)
+double distance = Location.CalculateDistance(currentLocation, poiLocation, DistanceUnits.Kilometers);
+double distanceInMeters = distance * 1000;
+
+if (distanceInMeters <= poi.Radius) {
+    // Kích hoạt phát âm thanh tự động
+    await PlayAutoDescription(poi);
+}</code></pre>
+            </div>
+
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+                    sequenceDiagram
+                    autonumber
+                    participant Device as Mobile
+                    participant Distance as Logic Tính Toán
+                    participant API_S as ApiService
+                    participant Controller as POIController
+                    participant TTS as TextToSpeech
+
+                    Device->>Device: Nhấn Bắt đầu thuyết minh
+                    Device->>Device: Xin quyền LocationWhenInUse
+                    Device->>API_S: GetPOIsAsync()
+                    API_S-->>Device: Cache danh sách quán
+
+                    loop Quét định vị liên tục
+                    Device->>Distance: Lấy Tọa độ hiện tại
+                    Distance->>Distance: So sánh với Tọa độ quán
+
+                    opt Khoảng cách <= Bán kính Distance->>API_S: Lấy Locale OS -> GetPOIDetailAsync
+                        API_S->>Controller: GET /api/POI
+                        Controller-->>API_S: Trả về Bài thuyết minh
+                        API_S-->>Device: Đối tượng POIDetail
+                        Device->>TTS: SpeakAsync(Nội dung)
+                        TTS-->>Device: Phát âm thanh ra loa
+                        Device->>Device: Lưu ID quán đã đọc
+                        end
+                        end
+                </div>
+            </div>
+        </section>
+
+        <section id="luong-ai">
+            <h2>6. Luồng Xử Lý Dịch Thuật Tự Động Thông Minh</h2>
+            <p>Trong <code>POIController.cs</code>, hệ thống được thiết kế để xử lý linh hoạt khách du lịch đa quốc gia.
+                Nếu database chỉ có tiếng Việt, khi máy khách yêu cầu tiếng Hàn (ko), hệ thống sẽ tự sinh bản dịch và
+                lưu lại vĩnh viễn.</p>
+
+            <div class="mermaid-wrapper">
+                <div class="mermaid">
+                    graph TD
+                    A[Client gọi GET /api/POI/1?lang=ko] --> B(Tìm POIDetail có lang='ko')
+                    B -->|Đã có sẵn| C[Trả về bản dịch tiếng Hàn từ DB]
+                    B -->|Chưa có| D(Lấy bản gốc tiếng Việt: lang='vi')
+                    D --> E{Gọi MockTranslateAI}
+                    E --> F[Sinh ra văn bản dịch tiếng Hàn]
+                    F --> G[(Lưu bản tiếng Hàn mới vào DB)]
+                    G --> H[Trả về bản dịch vừa tạo cho Client]
+                </div>
+            </div>
+
+            <div class="card">
+                <p><strong>Mã nguồn xử lý luồng AI trong Controller:</strong></p>
+                <pre><code>if (detail == null) // Nếu chưa có ngôn ngữ thiết bị yêu cầu
+{
+    var viDetail = poi.Details.FirstOrDefault(d => d.LanguageCode == "vi");
+    if (viDetail != null)
+    {
+        // Gọi AI dịch văn bản gốc
+        string translatedDesc = await MockTranslateAI(viDetail.Description, lang);
+        
+        detail = new POIDetail {
+            PointOfInterestId = id,
+            LanguageCode = lang,
+            Title = poi.Name,
+            Description = translatedDesc
+        };
+        // Lưu cache lại vào DB để các khách sau không phải dịch lại
+        _context.POIDetails.Add(detail); 
+        await _context.SaveChangesAsync();
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="diem-nhan">
+            <h2>7. Những Điểm Nhấn Kỹ Thuật Trong Dự Án</h2>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> <strong>Bypass SSL
+                        Localhost:</strong> Trong <code>ApiService.cs</code>, đã cấu hình
+                    <code>ServerCertificateCustomValidationCallback</code> để ứng dụng giả lập Android có thể gọi an
+                    toàn HTTPS Localhost mà không bị lỗi SSL.</li>
+                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> <strong>Tối ưu hóa Data
+                        Seeding:</strong> Sử dụng <code>HasData</code> trong <code>AppDbContext</code> để mồi sẵn dữ
+                    liệu (Ốc Oanh, Ốc Thảo, Mì Vịt Tiềm Huê Ký...), giúp hệ thống chạy ngay từ lần đầu migrate mà không
+                    cần nhập liệu thủ công.</li>
+                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> <strong>Cơ chế chống Spam
+                        Audio:</strong> Sử dụng biến <code>List<int> _readPoiIds</code> trên Mobile để ghi nhớ các địa
+                    điểm đã đọc. Ngăn chặn việc thuyết minh bị lặp đi lặp lại khi khách đứng yên trong khu vực bán kính
+                    của quán ăn.</li>
+                <li><i class="fas fa-check-circle" style="color: var(--success)"></i> <strong>Tự động nhận diện
+                        Locale:</strong> Sử dụng <code>CultureInfo.CurrentUICulture.TwoLetterISOLanguageName</code>
+                    trong MAUI và map trực tiếp với bộ TTS Locales của hệ điều hành
+                    <code>TextToSpeech.Default.GetLocalesAsync()</code> để chọn giọng đọc chuẩn nhất.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Khởi tạo Mermaid v9 (Tương thích tốt với file local)
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffccbc',
+                primaryTextColor: '#ac1900',
+                primaryBorderColor: '#e65100',
+                lineColor: '#00838f',
+                secondaryColor: '#e0f7fa',
+                tertiaryColor: '#ffffff'
+            }
+        });
+
+        // === Smooth scroll & Active Nav Logic ===
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
